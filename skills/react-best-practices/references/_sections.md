@@ -44,3 +44,8 @@ The section ID (in parentheses) is the filename prefix used to group rules.
 
 **Impact:** LOW  
 **Description:** Advanced patterns for specific cases that require careful implementation.
+
+## 9. Composition Patterns (composition)
+
+**Impact:** MEDIUM  
+**Description:** Composition keeps component APIs flexible and avoids boolean-prop proliferation. Rules keep their upstream prefixes (`architecture-`, `patterns-`, `state-`, `react19-`).

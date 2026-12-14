@@ -1,14 +1,14 @@
 ---
 name: react-best-practices
-description: React performance optimization guidelines, including server rendering and React Server Components. Use when writing, reviewing, or refactoring React code (in any framework, such as Next.js, Remix/React Router, or Vite) to ensure optimal performance patterns. Triggers on tasks involving React components, pages, data fetching, bundle optimization, or performance improvements.
+description: React performance and composition best practices, including server rendering, React Server Components, and scalable component APIs. Use when writing, reviewing, or refactoring React code (in any framework, such as Next.js, Remix/React Router, or Vite) to ensure optimal performance and maintainable component design. Triggers on tasks involving React components, pages, data fetching, bundle optimization, boolean-prop proliferation, compound components, context providers, or performance improvements.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # React Best Practices
 
-Performance optimization guide for React applications, independent of framework and hosting provider. Contains 70 rules across 8 categories, prioritized by impact to guide automated refactoring and code generation.
+Performance and composition guide for React applications, independent of framework and hosting provider. Contains 78 rules across 9 categories, prioritized by impact to guide automated refactoring and code generation.
 
 ## When to Apply
 
@@ -18,6 +18,8 @@ Reference these guidelines when:
 - Reviewing code for performance issues
 - Refactoring existing React code
 - Optimizing bundle size or load times
+- Designing component APIs, compound components, or context providers
+- Refactoring components with proliferating boolean props
 
 ## Rule Categories by Priority
 
@@ -31,6 +33,7 @@ Reference these guidelines when:
 | 6 | Rendering Performance | MEDIUM | `rendering-` |
 | 7 | JavaScript Performance | LOW-MEDIUM | `js-` |
 | 8 | Advanced Patterns | LOW | `advanced-` |
+| 9 | Composition Patterns | MEDIUM | `architecture-`, `patterns-`, `state-`, `react19-` |
 
 ## Quick Reference
 
@@ -127,6 +130,17 @@ Reference these guidelines when:
 - `advanced-event-handler-refs` - Store event handlers in refs
 - `advanced-init-once` - Initialize app once per app load
 - `advanced-use-latest` - useLatest for stable callback refs
+
+### 9. Composition Patterns (MEDIUM)
+
+- `architecture-avoid-boolean-props` - Replace boolean prop proliferation with composition
+- `architecture-compound-components` - Structure complex components with shared context
+- `patterns-children-over-render-props` - Prefer `children` for static structure
+- `patterns-explicit-variants` - Create explicit variant components instead of mode flags
+- `state-context-interface` - Define a generic `{ state, actions, meta }` context contract
+- `state-decouple-implementation` - Keep state management inside the provider
+- `state-lift-state` - Lift state into provider components for sibling access
+- `react19-no-forwardref` - Use ref as a regular prop and `use()` instead of `forwardRef`/`useContext` on React 19+
 
 ## How to Use
 
